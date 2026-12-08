@@ -1,0 +1,27 @@
+{
+  "name": "vietnamese-font-toolkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Vietnamese encoding converter (Unicode <-> VNI-Windows <-> TCVN3) and binary OpenType (.TTF/.OTF/.WOFF) 134-diacritic cmap inspector.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "vietnamese",
+    "font",
+    "opentype",
+    "cmap",
+    "woff",
+    "ttf",
+    "vni",
+    "tcvn3",
+    "unicode",
+    "typography"
+  ],
+  "homepage": "https://mynpix.io.vn/cong-cu/chuyen-ma-font",
+  "license": "MIT"
+}
