@@ -5,7 +5,9 @@ Zero-dependency JavaScript (ESM) toolkit for Vietnamese typography workflows:
 1. **Lossless Vietnamese Encoding Converter**: Auto-detect and convert between **Unicode (NFC)**, **Unicode Composite (NFD)**, **VNI-Windows**, **TCVN3 (ABC / `.VnTime`)**, and **ASCII** across all **134 Vietnamese accented characters**.
 2. **Pure-JS Binary OpenType `.TTF` / `.OTF` / `.WOFF` Diacritic Inspector**: Reads `cmap` (Format 4 & Format 12) and `maxp` tables directly from an `ArrayBuffer` (with native `DecompressionStream('deflate')` support for WOFF 1.0) to report exact 134-diacritic Vietnamese coverage and list every missing glyph — zero external dependencies, zero server uploads.
 
-**Live Online Demo:** [MynPix Vietnamese Font Converter & `.TTF/.OTF/.WOFF` Diacritic Checker](https://mynpix.io.vn/cong-cu/chuyen-ma-font)
+- **Full Production Tool:** [MynPix Vietnamese Font Converter & `.TTF/.OTF/.WOFF` Diacritic Checker](https://mynpix.io.vn/cong-cu/chuyen-ma-font)
+- **GitHub Pages Interactive Playground:** [myntex164-gif.github.io/vietnamese-font-toolkit](https://myntex164-gif.github.io/vietnamese-font-toolkit/)
+- **2026 Open Data Study (587 Fonts):** [MynPix Vietnamese Font OpenType Benchmark](https://mynpix.io.vn/thong-ke-font-viet-hoa)
 
 ---
 
@@ -66,7 +68,7 @@ Read the complete interactive research report with live PUA Swash rankings at:
 
 ## Embeddable HTML Widget (For Blogs & Design Tutorials)
 
-You can embed the browser-side converter & font scanner directly into any tutorial or documentation site:
+Embed the browser-side converter & font scanner directly into any tutorial, blog, or documentation page:
 
 ```html
 <iframe
@@ -77,6 +79,9 @@ You can embed the browser-side converter & font scanner directly into any tutori
   loading="lazy"
   title="Vietnamese Font Encoding Converter & Diacritic Inspector — MynPix"
 ></iframe>
+<p style="font-size:12px;margin-top:6px;">
+  Free tool by <a href="https://mynpix.io.vn/cong-cu/chuyen-ma-font" target="_blank" rel="noopener">MynPix Vietnamese Font Library</a>
+</p>
 ```
 
 ## License

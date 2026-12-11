@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vietnamese Font Toolkit — Chuyển Mã Unicode/VNI/TCVN3 &amp; Kiểm Tra 134 Dấu Font (.TTF/.OTF/.WOFF)</title>
+  <meta name="description" content="Demo trực tiếp thư viện mã nguồn mở vietnamese-font-toolkit bởi MynPix: chuyển mã Unicode, VNI-Windows, TCVN3 và quét nhị phân bảng cmap kiểm tra 134 dấu Tiếng Việt trong file .TTF/.OTF/.WOFF.">
+  <link rel="canonical" href="https://myntex164-gif.github.io/vietnamese-font-toolkit/">
+  <style>
+    :root {
+      --bg: #0b1322;
+      --surface: #131f35;
+      --surface-2: #0f172a;
+      --border: rgba(148, 179, 232, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0066ff;
+      --accent-hover: #0052cc;
+      --ok: #10b981;
+      --warn: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 640px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn:hover { text-decoration: none; border-color: rgba(96, 165, 250, 0.5); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .controls { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin-bottom: 12px; }
+    select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.85rem; color: var(--muted); }
+    .dropzone {
+      border: 2px dashed rgba(148, 179, 232, 0.35);
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .dropzone:hover { border-color: var(--accent); }
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge-warn { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .grid-2, .controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Vietnamese Font Toolkit (ESM Playground)</h1>
+        <p class="sub">
+          Chuyển mã Tiếng Việt không lỗi dấu (Unicode NFC/NFD &harr; VNI-Windows &harr; TCVN3) và quét nhị phân bảng OpenType <code>cmap</code> kiểm tra đủ 134 dấu trên tệp <code>.TTF</code>, <code>.OTF</code>, <code>.WOFF</code> ngay trên trình duyệt.
+        </p>
+      </div>
+      <div class="nav-links">
+        <a class="btn btn-primary" href="https://mynpix.io.vn/cong-cu/chuyen-ma-font" target="_blank" rel="noopener">Mở bản đầy đủ tại MynPix</a>
+        <a class="btn" href="https://mynpix.io.vn/font-viet-hoa" target="_blank" rel="noopener">Kho 587 Font Việt Hóa</a>
+        <a class="btn" href="https://github.com/myntex164-gif/vietnamese-font-toolkit" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Chuyển Mã Tiếng Việt (Auto-Detect)</h2>
+      <div class="controls">
+        <select id="srcEnc" aria-label="Bảng mã nguồn">
+          <option value="auto" selected>Nguồn: Tự động nhận diện</option>
+          <option value="unicode">Unicode Dựng Sẵn (NFC)</option>
+          <option value="vni">VNI-Windows</option>
+          <option value="tcvn3">TCVN3 (ABC / .VnTime)</option>
+          <option value="composite">Unicode Tổ Hợp (NFD)</option>
+        </select>
+        <button type="button" class="btn" id="btnSampleVni">Mẫu VNI</button>
+        <select id="dstEnc" aria-label="Bảng mã đích">
+          <option value="unicode" selected>Đích: Unicode Dựng Sẵn (NFC)</option>
+          <option value="vni">VNI-Windows</option>
+          <option value="tcvn3">TCVN3 (ABC)</option>
+          <option value="ascii">Không dấu (ASCII)</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="row"><span>Văn bản gốc</span><span id="detectedTag">Chờ nhập liệu</span></div>
+          <textarea id="inputText" placeholder="Dán văn bản VNI, TCVN3 hoặc Unicode tổ hợp vào đây..."></textarea>
+        </div>
+        <div>
+          <div class="row"><span>Kết quả chuyển đổi</span><button type="button" class="btn" id="btnCopy">Sao chép</button></div>
+          <textarea id="outputText" readonly placeholder="Kết quả sẽ hiển thị tức thì..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Quét Lỗi Dấu Tệp Font (.TTF / .OTF / .WOFF)</h2>
+      <div class="dropzone" id="dropZone">
+        <input type="file" id="fontFile" accept=".ttf,.otf,.woff" hidden>
+        <strong>Chọn hoặc kéo thả tệp .TTF, .OTF, .WOFF vào đây</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:0.85rem;">Xử lý 100% cục bộ bằng JavaScript ArrayBuffer — không tải tệp lên máy chủ.</p>
+      </div>
+      <div class="result-box" id="scanResult">
+        <div class="row">
+          <strong id="scanName" style="color:var(--text);"></strong>
+          <span id="scanBadge" class="badge"></span>
+        </div>
+        <p id="scanMeta" style="margin:6px 0 0;font-size:0.88rem;color:var(--muted);"></p>
+        <p id="scanMissing" style="margin:8px 0 0;font-size:0.88rem;color:#fb7185;word-break:break-word;"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Tóm Tắt Báo Cáo Kiểm Định 587 Font Việt Hóa 2026</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:0.9rem;">
+        Số liệu quét thực tế bằng chính engine <code>vietnamese-font-toolkit</code> trên 719 tệp phông chữ tại
+        <a href="https://mynpix.io.vn/thong-ke-font-viet-hoa" target="_blank" rel="noopener">Báo Cáo Thống Kê 587 Font Việt Hóa 2026 — MynPix</a>:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Nhóm Font</th><th>Số Bộ / Tệp</th><th>Đạt chuẩn đủ dấu (&ge;95%)</th><th>Glyph TB</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>UTM</strong></td><td>205 / 254</td><td>91.7% (188/205)</td><td>299</td></tr>
+          <tr><td><strong>SVN</strong></td><td>188 / 217</td><td>98.4% (185/188)</td><td>409</td></tr>
+          <tr><td><strong>MJ</strong></td><td>102 / 152</td><td>100.0% (102/102)</td><td>452</td></tr>
+          <tr><td><strong>iCiel</strong></td><td>46 / 46</td><td>97.8% (45/46)</td><td>476</td></tr>
+          <tr><td><strong>NVN</strong></td><td>36 / 40</td><td>100.0% (36/36)</td><td>650</td></tr>
+          <tr><td><strong>Tổng cộng</strong></td><td><strong>587 / 719</strong></td><td><strong>96.4% (566/587)</strong></td><td><strong>398</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Phát triển &amp; duy trì bởi <a href="https://mynpix.io.vn" target="_blank" rel="noopener">MynPix — Kho Tài Nguyên Thiết Kế &amp; Font Việt Hóa</a> (MIT License).</span>
+      <span>
+        <a href="https://mynpix.io.vn/cong-cu/chuyen-ma-font" target="_blank" rel="noopener">Công cụ gốc</a> &middot;
+        <a href="https://mynpix.io.vn/thong-ke-font-viet-hoa" target="_blank" rel="noopener">Báo cáo 587 Font</a> &middot;
+        <a href="https://mynpix.io.vn/bo-suu-tap" target="_blank" rel="noopener">Design Kits</a>
+      </span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      detectVietnameseEncoding,
+      convertVietnameseEncoding,
+      inspectFontBuffer,
+    } from './index.mjs';
+
+    const srcEnc = document.getElementById('srcEnc');
+    const dstEnc = document.getElementById('dstEnc');
+    const inputText = document.getElementById('inputText');
+    const outputText = document.getElementById('outputText');
+    const detectedTag = document.getElementById('detectedTag');
+    const btnCopy = document.getElementById('btnCopy');
+    const btnSampleVni = document.getElementById('btnSampleVni');
+
+    function runConvert() {
+      const val = inputText.value;
+      if (!val) {
+        outputText.value = '';
+        detectedTag.textContent = 'Chờ nhập liệu';
+        return;
+      }
+      const detected = detectVietnameseEncoding(val);
+      detectedTag.textContent = 'Nhận diện: ' + detected.toUpperCase();
+      outputText.value = convertVietnameseEncoding(val, srcEnc.value, dstEnc.value);
+    }
+
+    inputText.addEventListener('input', runConvert);
+    srcEnc.addEventListener('change', runConvert);
+    dstEnc.addEventListener('change', runConvert);
+    btnSampleVni.addEventListener('click', () => {
+      inputText.value = 'Thieát keá ñoà hoïa & Kho 587 Font chöõ Vieät hoùa chuaån 134 daáu taïi MynPix.';
+      srcEnc.value = 'auto';
+      dstEnc.value = 'unicode';
+      runConvert();
+    });
+    btnCopy.addEventListener('click', async () => {
+      if (!outputText.value) return;
+      await navigator.clipboard.writeText(outputText.value);
+      btnCopy.textContent = 'Đã chép';
+      setTimeout(() => { btnCopy.textContent = 'Sao chép'; }, 1500);
+    });
+
+    const dropZone = document.getElementById('dropZone');
+    const fontFile = document.getElementById('fontFile');
+    const scanResult = document.getElementById('scanResult');
+    const scanName = document.getElementById('scanName');
+    const scanBadge = document.getElementById('scanBadge');
+    const scanMeta = document.getElementById('scanMeta');
+    const scanMissing = document.getElementById('scanMissing');
+
+    async function handleFile(file) {
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const res = await inspectFontBuffer(buf);
+      scanResult.style.display = 'block';
+      scanName.textContent = file.name;
+      if (!res.valid) {
+        scanBadge.className = 'badge badge-warn';
+        scanBadge.textContent = 'Không hợp lệ';
+        scanMeta.textContent = 'Tệp không phải định dạng OpenType TTF/OTF hoặc WOFF 1.0 hợp lệ.';
+        scanMissing.textContent = '';
+        return;
+      }
+      const pass = res.coveragePercent >= 95;
+      scanBadge.className = 'badge ' + (pass ? 'badge-ok' : 'badge-warn');
+      scanBadge.textContent = `${res.supportedCount}/134 dấu (${res.coveragePercent}%)`;
+      scanMeta.textContent = `Định dạng: ${res.format.toUpperCase()} • Tổng số glyph (maxp): ${res.glyphCount}`;
+      scanMissing.textContent = res.missingChars.length
+        ? 'Ký tự còn thiếu: ' + res.missingChars.join(' ')
+        : 'Đạt chuẩn 100% đầy đủ bộ 134 dấu Tiếng Việt.';
+    }
+
+    dropZone.addEventListener('click', () => fontFile.click());
+    fontFile.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      handleFile(e.dataTransfer?.files?.[0]);
+    });
+  </script>
+</body>
+</html>
