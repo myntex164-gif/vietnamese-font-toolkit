@@ -84,6 +84,10 @@ Embed the browser-side converter & font scanner directly into any tutorial, blog
 </p>
 ```
 
+### MynPix Brand Identity & Official Logo Kit
+
+Official vector logos (`SVG`, transparent `PNG`), Royal Blue (`#0066FF`) / Electric Cyan (`#00D1FF`) color tokens, and Brand Guidelines v2.0 (PDF): [https://mynpix.io.vn/tin-tuc/gioi-thieu-bo-logo-mynpix](https://mynpix.io.vn/tin-tuc/gioi-thieu-bo-logo-mynpix)
+
 ## License
 
 MIT © [MynPix](https://mynpix.io.vn)
