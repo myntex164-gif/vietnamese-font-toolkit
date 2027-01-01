@@ -30,7 +30,7 @@
   ],
   "author": {
     "name": "MynPix Design Resources",
-    "url": "https://mynpix.io.vn"
+    "url": "https://mynpix.com"
   },
   "repository": {
     "type": "git",
@@ -39,6 +39,6 @@
   "bugs": {
     "url": "https://github.com/myntex164-gif/vietnamese-font-toolkit/issues"
   },
-  "homepage": "https://mynpix.io.vn/cong-cu/chuyen-ma-font",
+  "homepage": "https://mynpix.com/cong-cu/chuyen-ma-font",
   "license": "MIT"
 }
