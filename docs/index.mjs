@@ -3,7 +3,7 @@
  * (Unicode NFC/NFD <-> VNI-Windows <-> TCVN3/ABC <-> ASCII)
  * and Binary OpenType (.TTF / .OTF / .WOFF) 134-Diacritic cmap Inspector.
  *
- * Maintained by MynPix (https://mynpix.io.vn) — MIT License.
+ * Maintained by MynPix (https://mynpix.com) — MIT License.
  */
 
 export const UNI_LOWER = [
