@@ -7,7 +7,7 @@ Zero-dependency JavaScript (ESM) toolkit for Vietnamese typography workflows:
 
 - **Full Production Tool:** [MynPix Vietnamese Font Converter & `.TTF/.OTF/.WOFF` Diacritic Checker](https://mynpix.com/cong-cu/chuyen-ma-font)
 - **GitHub Pages Interactive Playground:** [myntex164-gif.github.io/vietnamese-font-toolkit](https://myntex164-gif.github.io/vietnamese-font-toolkit/)
-- **2026 Open Data Study (587 Fonts):** [MynPix Vietnamese Font OpenType Benchmark](https://mynpix.com/thong-ke-font-viet-hoa)
+- **2026 Open Data Study (3.867 Fonts):** [MynPix Vietnamese Font OpenType Benchmark](https://mynpix.com/thong-ke-font-viet-hoa)
 
 ---
 
@@ -47,9 +47,9 @@ node test.mjs
 
 ---
 
-## 2026 Vietnamese Font OpenType Benchmark (587 Localized Fonts Scanned)
+## 2026 Vietnamese Font OpenType Benchmark (3.867 Localized Fonts Scanned)
 
-Using this binary `cmap` inspector across **587 localized Vietnamese font families (719 `.TTF`/`.OTF` files)** hosted in the [MynPix Vietnamese Font Library](https://mynpix.com/font-viet-hoa):
+Using this binary `cmap` inspector across **3.867 localized Vietnamese font families (719 `.TTF`/`.OTF` files)** hosted in the [MynPix Vietnamese Font Library](https://mynpix.com/font-viet-hoa):
 
 | Foundry Prefix | Families / Files | Full Diacritic Pass (`>=95%`) | Avg Glyphs / Font |
 |---|---:|---:|---:|
@@ -59,7 +59,7 @@ Using this binary `cmap` inspector across **587 localized Vietnamese font famili
 | **iCiel** | 46 / 46 | 97.8% (45/46) | 476 |
 | **NVN** | 36 / 40 | 100.0% (36/36) | 650 |
 | **Other** | 10 / 10 | 100.0% (10/10) | 427 |
-| **Total** | **587 / 719** | **96.4% (566/587)** | **398** |
+| **Total** | **3.867 / 719** | **96.4% (566/3.867)** | **398** |
 
 Read the complete interactive research report with live PUA Swash rankings at:
 [MynPix 2026 Vietnamese Font Data Study](https://mynpix.com/thong-ke-font-viet-hoa)
